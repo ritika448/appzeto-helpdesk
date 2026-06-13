@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import Swal from 'sweetalert2';
 import { getTicket } from '../api';
 
 const TrackTicket = () => {
@@ -24,8 +25,17 @@ const TrackTicket = () => {
         const agentName = newTicket.assignedAgent && newTicket.assignedAgent.name ? newTicket.assignedAgent.name : 'Admin';
 
         if (lastState.status && newTicket.status !== lastState.status) {
-          shouldNotify = true;
-          msg = `${agentName} changed the ticket status to: ${newTicket.status}`;
+          if (newTicket.status === 'Resolved') {
+            Swal.fire({
+              title: 'Update!',
+              text: 'apka issue resolve ho gya hai',
+              icon: 'success',
+              confirmButtonColor: '#3b82f6'
+            });
+          } else {
+            shouldNotify = true;
+            msg = `${agentName} changed the ticket status to: ${newTicket.status}`;
+          }
         } else if (newComments.length > lastState.comments) {
           shouldNotify = true;
           const latestComment = newComments[newComments.length - 1];
