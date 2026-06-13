@@ -59,11 +59,11 @@ npm install
   npm run dev
   ```
 
-## 🎮 How to Use
+## 🎮 How to Use & Routes
 
-1. **User Portal:** Navigate to the frontend URL (usually `http://localhost:5173`). Click on "Create Ticket" to submit a new issue. Copy your Ticket ID to track it.
+1. **User Portal (`/user`):** Navigate to the frontend URL at `/user` (e.g. `http://localhost:5173/user`). Click on "Create Ticket" to submit a new issue. Copy your Ticket ID to track it.
 2. **Track Issue:** Go to the tracking page and view your ticket's progress. If an agent (like Riya, Karan, or Ali) resolves it, you'll see a success popup!
-3. **Admin Dashboard:** Agents can access the dashboard to manage their assigned tickets, update statuses, and communicate with users.
+3. **Admin Dashboard (`/admin`):** Navigate to `/admin` (e.g. `http://localhost:5173/admin`). Agents can access this dashboard to manage their assigned tickets, update statuses, and communicate with users.
 
 ---
 *Developed for efficient and automated helpdesk management.*
